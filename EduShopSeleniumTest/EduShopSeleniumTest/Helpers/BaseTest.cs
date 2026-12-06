@@ -1,6 +1,7 @@
-﻿using EduShopSeleniumTest.Helpers;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
+using OpenQA.Selenium.Support.UI;
 
 namespace EduShopSeleniumTest.Helpers
 {
@@ -8,38 +9,65 @@ namespace EduShopSeleniumTest.Helpers
     public class BaseTest
     {
         protected static IWebDriver Driver = null!;
-        public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = null!;
+        public TestContext TestContext { get; set; } = null!;
+        protected string? FailureDetails { get; set; }
 
         [AssemblyInitialize]
-        public static void AssemblyInit(Microsoft.VisualStudio.TestTools.UnitTesting.TestContext context)
+        public static void AssemblyInit(TestContext context)
         {
             var options = new ChromeOptions();
             options.AddArgument("--start-maximized");
-            Driver = new ChromeDriver(options);
+            options.AddArgument("--disable-notifications");
+            options.AddUserProfilePreference("credentials_enable_service", false);
+            options.AddUserProfilePreference("profile.password_manager_enabled", false);
+            options.AddUserProfilePreference("profile.password_manager_leak_detection", false);
 
+            Driver = new ChromeDriver(options);
             ExtentReportHelper.InitReport(GlobalConstants.ReportPath);
         }
 
         [TestInitialize]
         public void TestInit()
         {
-            ExtentReportHelper.CreateTest(TestContext.TestName);
+            FailureDetails = null;
+            string testName = !string.IsNullOrWhiteSpace(TestContext.TestDisplayName)
+                ? TestContext.TestDisplayName
+                : TestContext.TestName ?? "UnknownTest";
+            ExtentReportHelper.CreateTest(testName);
 
+            ResetBrowserState();
+        }
+
+        protected void ResetBrowserState()
+        {
             Driver.Navigate().GoToUrl(GlobalConstants.BaseUrl);
             Driver.Manage().Cookies.DeleteAllCookies();
 
             var js = (IJavaScriptExecutor)Driver;
             js.ExecuteScript("window.localStorage.clear(); window.sessionStorage.clear();");
-            Driver.Navigate().Refresh();
+            Driver.Navigate().GoToUrl(GlobalConstants.BaseUrl);
+
+            var wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(GlobalConstants.DefaultTimeoutSeconds));
+            wait.Until(d => d.FindElements(By.CssSelector("app-navbar")).Count > 0);
         }
 
         [TestCleanup]
         public void TestCleanup()
         {
-            if (TestContext.CurrentTestOutcome == UnitTestOutcome.Failed)
+            string testName = !string.IsNullOrWhiteSpace(TestContext.TestDisplayName)
+                ? TestContext.TestDisplayName
+                : TestContext.TestName ?? "UnknownTest";
+
+            if (TestContext.CurrentTestOutcome != UnitTestOutcome.Passed)
             {
-                string error = $"Test '{TestContext.TestName}' failed with outcome: {TestContext.CurrentTestOutcome}.";
-                ExtentReportHelper.FailTest(Driver, TestContext.TestName, error);
+                string error = !string.IsNullOrWhiteSpace(FailureDetails)
+                    ? FailureDetails
+                    : $"Test '{testName}' failed with outcome: {TestContext.CurrentTestOutcome}.";
+                ExtentReportHelper.FailTest(Driver, testName, error);
+            }
+            else
+            {
+                ExtentReportHelper.LogPass($"Test '{testName}' passed.");
             }
         }
 
