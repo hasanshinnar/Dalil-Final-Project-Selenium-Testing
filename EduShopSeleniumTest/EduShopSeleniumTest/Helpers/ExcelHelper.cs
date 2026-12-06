@@ -1,6 +1,6 @@
 ﻿using ClosedXML.Excel;
 using Microsoft.VisualStudio.TestTools.UnitTesting; 
-namespace EduShopSeleniumTests.Helpers
+namespace EduShopSeleniumTest.Helpers
 {
     public static class ExcelHelper
     {
@@ -18,3 +18,4 @@ namespace EduShopSeleniumTests.Helpers
         }
     }
 }
+

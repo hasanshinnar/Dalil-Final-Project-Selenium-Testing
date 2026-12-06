@@ -1,9 +1,9 @@
-﻿using EduShopSeleniumTests.Helpers;
-using EduShopSeleniumTests.POM;
+﻿using EduShopSeleniumTest.Helpers;
+using EduShopSeleniumTest.POM;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Assert = NUnit.Framework.Assert;
 
-namespace EduShopSeleniumTests.TestMethods
+namespace EduShopSeleniumTest.TestMethods
 {
     [TestClass]
     public class AccountTests : BaseTest
@@ -14,7 +14,7 @@ namespace EduShopSeleniumTests.TestMethods
         }
 
         [TestMethod]
-        [DynamicData(nameof(GetSel01Data), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(GetSel01Data))]
         public void SEL01_LoginDataDriven(string email, string password, string expectedResult, string expectedError)
         {
             var loginPage = new LoginPage(Driver);

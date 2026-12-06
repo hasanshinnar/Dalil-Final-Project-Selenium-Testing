@@ -1,7 +1,8 @@
-﻿using OpenQA.Selenium;
+﻿using EduShopSeleniumTest.Helpers;
+using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 
-namespace EduShopSeleniumTests.Helpers
+namespace EduShopSeleniumTest.Helpers
 {
     [TestClass]
     public class BaseTest
@@ -37,7 +38,7 @@ namespace EduShopSeleniumTests.Helpers
         {
             if (TestContext.CurrentTestOutcome == UnitTestOutcome.Failed)
             {
-                string error = TestContext.TestErrorMessage ?? "Test failed.";
+                string error = $"Test '{TestContext.TestName}' failed with outcome: {TestContext.CurrentTestOutcome}.";
                 ExtentReportHelper.FailTest(Driver, TestContext.TestName, error);
             }
         }

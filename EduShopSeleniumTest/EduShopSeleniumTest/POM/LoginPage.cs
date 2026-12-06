@@ -1,7 +1,7 @@
-﻿using EduShopSeleniumTests.Helpers;
+﻿using EduShopSeleniumTest.Helpers;
 using OpenQA.Selenium;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-namespace EduShopSeleniumTests.POM
+namespace EduShopSeleniumTest.POM
 {
     public class LoginPage : BasePage
     {

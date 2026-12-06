@@ -1,5 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-namespace EduShopSeleniumTests.Helpers
+namespace EduShopSeleniumTest.Helpers
 {
     public static class GlobalConstants
     {

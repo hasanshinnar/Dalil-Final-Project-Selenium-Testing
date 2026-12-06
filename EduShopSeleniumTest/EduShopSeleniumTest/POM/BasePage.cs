@@ -1,11 +1,8 @@
-﻿using EduShopSeleniumTests.POM;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using EduShopSeleniumTests.Helpers;
+﻿using EduShopSeleniumTest.Helpers;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
-using SeleniumExtras.WaitHelpers;
 
-namespace EduShopSeleniumTests.POM
+namespace EduShopSeleniumTest.POM
 {
     public class BasePage
     {
@@ -21,12 +18,12 @@ namespace EduShopSeleniumTests.POM
         // SEL-R5: Explicit wait everywhere instead of Thread.Sleep
         protected IWebElement WaitAndFindElement(By locator)
         {
-            return Wait.Until(ExpectedConditions.ElementIsVisible(locator));
+            return Wait.Until(OpenQA.Selenium.Support.UI.ExpectedConditions.ElementIsVisible(locator));
         }
 
         protected void ClickElement(By locator)
         {
-            var element = Wait.Until(ExpectedConditions.ElementToBeClickable(locator));
+            var element = Wait.Until(OpenQA.Selenium.Support.UI.ExpectedConditions.ElementToBeClickable(locator));
             element.Click();
         }
 

@@ -2,8 +2,9 @@
 using AventStack.ExtentReports.Reporter;
 using OpenQA.Selenium;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using EduShopSeleniumTest.Helpers;
 
-namespace EduShopSeleniumTests.Helpers
+namespace EduShopSeleniumTest.Helpers
 {
     public static class ExtentReportHelper
     {
