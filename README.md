@@ -1,4 +1,4 @@
-# EduShop Selenium UI Automation Suite
+# EduShop Selenium Automation Testing
 
 ## Execution Summary
 
