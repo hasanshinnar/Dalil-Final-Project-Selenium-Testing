@@ -17,10 +17,14 @@ namespace EduShopSeleniumTest.TestMethods
             accountAssistant.RegisterUniqueCustomer();
             adminDashboard.Open();
 
-            Assert.IsTrue(adminDashboard.WaitForUrlNotContains("/admin"),
-                "Expected non-admin customer to be redirected away from /admin.");
-            Assert.IsFalse(adminDashboard.IsDashboardDisplayed(timeoutSeconds: 2),
-                "Expected Admin Dashboard not to be visible to a customer.");
+            Assert.IsTrue(
+                adminDashboard.WaitForUrlNotContains("/admin"),
+                "Expected non-admin customer to be redirected away from /admin."
+            );
+            Assert.IsFalse(
+                adminDashboard.IsDashboardDisplayed(timeoutSeconds: 2),
+                "Expected Admin Dashboard not to be visible to a customer."
+            );
         }
     }
 }

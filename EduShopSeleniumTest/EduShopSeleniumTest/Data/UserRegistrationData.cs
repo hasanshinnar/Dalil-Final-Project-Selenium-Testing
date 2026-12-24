@@ -10,14 +10,15 @@ namespace EduShopSeleniumTest.Data
 
         public static UserRegistrationData CreateUnique(string password)
         {
-            string uniqueSuffix = $"{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
+            string uniqueSuffix =
+                $"{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
             return new UserRegistrationData
             {
                 FirstName = "Test",
                 LastName = "Customer",
                 Email = $"test_{uniqueSuffix}@mail.com",
                 Password = password,
-                ConfirmPassword = password
+                ConfirmPassword = password,
             };
         }
     }

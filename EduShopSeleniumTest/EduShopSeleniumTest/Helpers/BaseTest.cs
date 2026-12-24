@@ -47,7 +47,10 @@ namespace EduShopSeleniumTest.Helpers
             js.ExecuteScript("window.localStorage.clear(); window.sessionStorage.clear();");
             Driver.Navigate().GoToUrl(GlobalConstants.BaseUrl);
 
-            var wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(GlobalConstants.DefaultTimeoutSeconds));
+            var wait = new WebDriverWait(
+                Driver,
+                TimeSpan.FromSeconds(GlobalConstants.DefaultTimeoutSeconds)
+            );
             wait.Until(d => d.FindElements(By.CssSelector("app-navbar")).Count > 0);
         }
 

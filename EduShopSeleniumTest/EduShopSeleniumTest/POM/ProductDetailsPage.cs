@@ -8,19 +8,28 @@ namespace EduShopSeleniumTest.POM
     {
         private readonly By _loadingSpinner = By.CssSelector("div.spinner-overlay");
         private readonly By _productTitle = By.CssSelector("h2");
-        private readonly By _priceLabel = By.XPath("//span[contains(@class,'price-discounted') or (contains(@class,'fw-bold') and contains(@class,'fs-3'))]");
-        private readonly By _availabilityLabel = By.XPath("//strong[contains(.,'Availability:')]/following-sibling::span");
+        private readonly By _priceLabel = By.XPath(
+            "//span[contains(@class,'price-discounted') or (contains(@class,'fw-bold') and contains(@class,'fs-3'))]"
+        );
+        private readonly By _availabilityLabel = By.XPath(
+            "//strong[contains(.,'Availability:')]/following-sibling::span"
+        );
         private readonly By _quantityInput = By.CssSelector("input[type='number']");
         private readonly By _addToCartButton = By.XPath("//button[contains(.,'Add to Cart')]");
         private readonly By _wishlistButton = By.XPath("//button[contains(.,'Wishlist')]");
         private readonly By _successAlert = By.CssSelector("div.alert.alert-success");
         private readonly By _ratingSelect = By.CssSelector("select[formcontrolname='rating']");
-        private readonly By _commentTextarea = By.CssSelector("textarea[formcontrolname='comment']");
-        private readonly By _submitReviewButton = By.XPath("//button[@type='submit' and contains(.,'Submit Review')]");
+        private readonly By _commentTextarea = By.CssSelector(
+            "textarea[formcontrolname='comment']"
+        );
+        private readonly By _submitReviewButton = By.XPath(
+            "//button[@type='submit' and contains(.,'Submit Review')]"
+        );
         private readonly By _reviewCards = By.CssSelector("div.card.mb-2.p-3");
         private readonly By _reviewComments = By.CssSelector("div.card.mb-2.p-3 p");
 
-        public ProductDetailsPage(IWebDriver driver) : base(driver) { }
+        public ProductDetailsPage(IWebDriver driver)
+            : base(driver) { }
 
         public void Open(int productId)
         {
@@ -107,7 +116,9 @@ namespace EduShopSeleniumTest.POM
 
         public void WaitForReviewComment(string comment)
         {
-            Wait.Until(_ => GetReviewComments().Any(c => c.Contains(comment, StringComparison.Ordinal)));
+            Wait.Until(_ =>
+                GetReviewComments().Any(c => c.Contains(comment, StringComparison.Ordinal))
+            );
         }
     }
 }

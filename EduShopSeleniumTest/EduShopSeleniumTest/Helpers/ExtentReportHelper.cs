@@ -44,7 +44,10 @@ namespace EduShopSeleniumTest.Helpers
         {
             string fileName = TakeScreenshot(driver, testName);
             string relativePath = Path.Combine("Screenshots", fileName).Replace('\\', '/');
-            _currentTest?.Fail(errorMessage, MediaEntityBuilder.CreateScreenCaptureFromPath(relativePath).Build());
+            _currentTest?.Fail(
+                errorMessage,
+                MediaEntityBuilder.CreateScreenCaptureFromPath(relativePath).Build()
+            );
         }
 
         public static void FlushReport()
@@ -54,7 +57,11 @@ namespace EduShopSeleniumTest.Helpers
 
         private static string TakeScreenshot(IWebDriver driver, string testName)
         {
-            string sanitized = string.Concat(testName.Select(c => Path.GetInvalidFileNameChars().Contains(c) || c == ' ' ? '_' : c));
+            string sanitized = string.Concat(
+                testName.Select(c =>
+                    Path.GetInvalidFileNameChars().Contains(c) || c == ' ' ? '_' : c
+                )
+            );
             if (sanitized.Length > 60)
             {
                 sanitized = sanitized[..60];

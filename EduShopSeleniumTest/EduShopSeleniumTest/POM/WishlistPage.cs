@@ -9,7 +9,8 @@ namespace EduShopSeleniumTest.POM
         private readonly By _emptyHeading = By.XPath("//h4[contains(.,'Your wishlist is empty')]");
         private readonly By _cardTitles = By.CssSelector("div.card.product-card h6.card-title");
 
-        public WishlistPage(IWebDriver driver) : base(driver) { }
+        public WishlistPage(IWebDriver driver)
+            : base(driver) { }
 
         public void Open()
         {
@@ -17,7 +18,8 @@ namespace EduShopSeleniumTest.POM
             WaitUntilInvisible(_loadingSpinner);
             Wait.Until(d =>
                 d.FindElements(_cardTitles).Any(e => e.Displayed)
-                || d.FindElements(_emptyHeading).Any(e => e.Displayed));
+                || d.FindElements(_emptyHeading).Any(e => e.Displayed)
+            );
         }
 
         public List<string> GetWishlistProductNames()
@@ -30,7 +32,8 @@ namespace EduShopSeleniumTest.POM
 
         public bool ContainsProduct(string productName)
         {
-            return GetWishlistProductNames().Any(n => n.Equals(productName, StringComparison.OrdinalIgnoreCase));
+            return GetWishlistProductNames()
+                .Any(n => n.Equals(productName, StringComparison.OrdinalIgnoreCase));
         }
     }
 }

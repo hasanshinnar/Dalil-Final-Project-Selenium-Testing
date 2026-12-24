@@ -8,8 +8,11 @@ namespace EduShopSeleniumTest.Helpers
         {
             using var workbook = new XLWorkbook(filePath);
             var worksheet = workbook.Worksheet(sheetName);
-            var range = worksheet.RangeUsed()
-                ?? throw new InvalidOperationException($"Worksheet '{sheetName}' in '{filePath}' is empty.");
+            var range =
+                worksheet.RangeUsed()
+                ?? throw new InvalidOperationException(
+                    $"Worksheet '{sheetName}' in '{filePath}' is empty."
+                );
 
             int columnCount = range.ColumnCount();
             int firstColumn = range.FirstColumn().ColumnNumber();

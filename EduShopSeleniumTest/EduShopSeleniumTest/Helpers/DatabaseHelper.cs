@@ -10,7 +10,8 @@ namespace EduShopSeleniumTest.Helpers
             using var conn = new NpgsqlConnection(GlobalConstants.DbConnectionString);
             conn.Open();
 
-            const string sql = @"
+            const string sql =
+                @"
                 SELECT p.""Name""
                 FROM ""Products"" p
                 INNER JOIN ""Categories"" c ON p.""CategoryId"" = c.""Id""
@@ -36,7 +37,8 @@ namespace EduShopSeleniumTest.Helpers
             using var conn = new NpgsqlConnection(GlobalConstants.DbConnectionString);
             conn.Open();
 
-            const string sql = @"
+            const string sql =
+                @"
                 SELECT ""Id""
                 FROM ""Categories""
                 WHERE ""Name"" = @categoryName AND ""IsActive"" = true
@@ -46,7 +48,11 @@ namespace EduShopSeleniumTest.Helpers
             cmd.Parameters.AddWithValue("categoryName", categoryName);
 
             object? result = cmd.ExecuteScalar();
-            return result is int id ? id : throw new InvalidOperationException($"Category '{categoryName}' not found in DB.");
+            return result is int id
+                ? id
+                : throw new InvalidOperationException(
+                    $"Category '{categoryName}' not found in DB."
+                );
         }
     }
 }

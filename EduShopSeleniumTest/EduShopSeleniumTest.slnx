@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <Solution>
-  <Project Path="EduShopSeleniumTest/EduShopSeleniumTest.csproj" />
+    <Project Path="EduShopSeleniumTest/EduShopSeleniumTest.csproj" />
 </Solution>

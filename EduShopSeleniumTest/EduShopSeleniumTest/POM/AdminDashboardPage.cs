@@ -6,11 +6,18 @@ namespace EduShopSeleniumTest.POM
     public class AdminDashboardPage : BasePage
     {
         private readonly By _dashboardHeading = By.XPath("//h3[contains(.,'Admin Dashboard')]");
-        private readonly By _ordersTab = By.XPath("//nav//button[contains(@class,'nav-link') and contains(.,'Orders')]");
-        private readonly By _productsTab = By.XPath("//nav//button[contains(@class,'nav-link') and contains(.,'Products')]");
-        private readonly By _categoriesTab = By.XPath("//nav//button[contains(@class,'nav-link') and contains(.,'Categories')]");
+        private readonly By _ordersTab = By.XPath(
+            "//nav//button[contains(@class,'nav-link') and contains(.,'Orders')]"
+        );
+        private readonly By _productsTab = By.XPath(
+            "//nav//button[contains(@class,'nav-link') and contains(.,'Products')]"
+        );
+        private readonly By _categoriesTab = By.XPath(
+            "//nav//button[contains(@class,'nav-link') and contains(.,'Categories')]"
+        );
 
-        public AdminDashboardPage(IWebDriver driver) : base(driver) { }
+        public AdminDashboardPage(IWebDriver driver)
+            : base(driver) { }
 
         public void Open()
         {

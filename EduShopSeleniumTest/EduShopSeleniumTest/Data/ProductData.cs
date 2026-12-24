@@ -10,9 +10,14 @@ namespace EduShopSeleniumTest.Data
         public decimal DiscountPercentage { get; set; }
         public string ImageUrl { get; set; } = string.Empty;
 
-        public static ProductData CreateUnique(string categoryName, decimal price = 99.99m, int stock = 10)
+        public static ProductData CreateUnique(
+            string categoryName,
+            decimal price = 99.99m,
+            int stock = 10
+        )
         {
-            string uniqueSuffix = $"{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
+            string uniqueSuffix =
+                $"{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
             return new ProductData
             {
                 Name = $"EduTest Product {uniqueSuffix}",
@@ -21,7 +26,7 @@ namespace EduShopSeleniumTest.Data
                 Description = $"Automated Selenium test product {uniqueSuffix}",
                 CategoryName = categoryName,
                 DiscountPercentage = 0,
-                ImageUrl = string.Empty
+                ImageUrl = string.Empty,
             };
         }
     }

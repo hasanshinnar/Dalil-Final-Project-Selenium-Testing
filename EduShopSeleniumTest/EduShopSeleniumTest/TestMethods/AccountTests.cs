@@ -16,13 +16,22 @@ namespace EduShopSeleniumTest.TestMethods
 
         [TestMethod]
         [DynamicData(nameof(GetSel01Data))]
-        public void SEL01_LoginDataDriven(string email, string password, string expectedResult, string expectedError)
+        public void SEL01_LoginDataDriven(
+            string email,
+            string password,
+            string expectedResult,
+            string expectedError
+        )
         {
-            ApiHelper.EnsureCustomerRegisteredAsync(
-                "Sel01",
-                "Customer",
-                GlobalConstants.Sel01CustomerEmail,
-                GlobalConstants.Sel01CustomerPassword).GetAwaiter().GetResult();
+            ApiHelper
+                .EnsureCustomerRegisteredAsync(
+                    "Sel01",
+                    "Customer",
+                    GlobalConstants.Sel01CustomerEmail,
+                    GlobalConstants.Sel01CustomerPassword
+                )
+                .GetAwaiter()
+                .GetResult();
 
             var loginPage = new LoginPage(Driver);
             var navBar = new NavBar(Driver);
@@ -33,8 +42,10 @@ namespace EduShopSeleniumTest.TestMethods
             if (expectedResult.Equals("Success", StringComparison.OrdinalIgnoreCase))
             {
                 bool redirected = loginPage.WaitForUrlNotContains("/login");
-                Assert.IsTrue(redirected && navBar.IsLoggedIn(),
-                    "Expected user to be logged in and redirected away from /login.");
+                Assert.IsTrue(
+                    redirected && navBar.IsLoggedIn(),
+                    "Expected user to be logged in and redirected away from /login."
+                );
                 ExtentReportHelper.LogInfo("Login succeeded and user is authenticated.");
             }
             else
@@ -43,7 +54,8 @@ namespace EduShopSeleniumTest.TestMethods
                 ExtentReportHelper.LogInfo($"Actual error displayed: '{actualError}'");
                 Assert.IsTrue(
                     actualError.Contains(expectedError, StringComparison.OrdinalIgnoreCase),
-                    $"Expected error containing '{expectedError}', but got '{actualError}'.");
+                    $"Expected error containing '{expectedError}', but got '{actualError}'."
+                );
             }
         }
 
@@ -57,20 +69,24 @@ namespace EduShopSeleniumTest.TestMethods
 
             registerPage.OpenRegisterPage();
             registerPage.Register(user);
-            Assert.IsTrue(registerPage.WaitForUrlNotContains("/register"),
-                "Expected redirect away from /register after registration.");
-            Assert.IsTrue(navBar.IsLoggedIn(),
-                "Expected newly registered user to be logged in.");
+            Assert.IsTrue(
+                registerPage.WaitForUrlNotContains("/register"),
+                "Expected redirect away from /register after registration."
+            );
+            Assert.IsTrue(navBar.IsLoggedIn(), "Expected newly registered user to be logged in.");
 
             navBar.Logout();
             loginPage.OpenLoginPage();
             loginPage.Login(user.Email, user.Password);
 
-            Assert.IsTrue(loginPage.WaitForUrlNotContains("/login"),
-                "Expected redirect away from /login after logging in with newly registered user.");
-            Assert.IsTrue(navBar.IsLoggedIn(),
-                "Expected user menu to be visible after login.");
-            ExtentReportHelper.LogInfo($"Successfully registered and re-logged in as '{user.Email}'.");
+            Assert.IsTrue(
+                loginPage.WaitForUrlNotContains("/login"),
+                "Expected redirect away from /login after logging in with newly registered user."
+            );
+            Assert.IsTrue(navBar.IsLoggedIn(), "Expected user menu to be visible after login.");
+            ExtentReportHelper.LogInfo(
+                $"Successfully registered and re-logged in as '{user.Email}'."
+            );
         }
     }
 }

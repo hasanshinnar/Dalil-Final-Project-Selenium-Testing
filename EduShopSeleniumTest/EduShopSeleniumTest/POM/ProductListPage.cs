@@ -7,9 +7,12 @@ namespace EduShopSeleniumTest.POM
     {
         private readonly By _productCards = By.CssSelector("div.card.product-card");
         private readonly By _cardTitles = By.CssSelector("div.card.product-card h6.card-title");
-        private readonly By _cardCategoryBadges = By.CssSelector("div.card.product-card span.category-badge");
+        private readonly By _cardCategoryBadges = By.CssSelector(
+            "div.card.product-card span.category-badge"
+        );
 
-        public ProductListPage(IWebDriver driver) : base(driver) { }
+        public ProductListPage(IWebDriver driver)
+            : base(driver) { }
 
         public int GetProductCount()
         {
@@ -34,14 +37,16 @@ namespace EduShopSeleniumTest.POM
 
         public bool HasProduct(string productName)
         {
-            return GetProductTitles().Any(t => t.Equals(productName, StringComparison.OrdinalIgnoreCase));
+            return GetProductTitles()
+                .Any(t => t.Equals(productName, StringComparison.OrdinalIgnoreCase));
         }
 
         public void OpenProductDetails(string productName)
         {
             ExtentReportHelper.LogInfo($"Opening details for product: '{productName}'");
             var viewLink = By.XPath(
-                $"//div[contains(@class,'product-card')][.//h6[contains(@class,'card-title') and normalize-space()={XPathLiteral(productName)}]]//a[contains(.,'View')]");
+                $"//div[contains(@class,'product-card')][.//h6[contains(@class,'card-title') and normalize-space()={XPathLiteral(productName)}]]//a[contains(.,'View')]"
+            );
             ClickElement(viewLink);
             WaitForUrlContains("/products/");
         }
@@ -50,7 +55,8 @@ namespace EduShopSeleniumTest.POM
         {
             ExtentReportHelper.LogInfo($"Clicking Add to Cart for product: '{productName}'");
             var addBtn = By.XPath(
-                $"//div[contains(@class,'product-card')][.//h6[contains(@class,'card-title') and normalize-space()={XPathLiteral(productName)}]]//button[contains(.,'Add')]");
+                $"//div[contains(@class,'product-card')][.//h6[contains(@class,'card-title') and normalize-space()={XPathLiteral(productName)}]]//button[contains(.,'Add')]"
+            );
             ClickElement(addBtn);
         }
 
@@ -58,14 +64,16 @@ namespace EduShopSeleniumTest.POM
         {
             ExtentReportHelper.LogInfo($"Clicking Wishlist button for product: '{productName}'");
             var wishBtn = By.XPath(
-                $"//div[contains(@class,'product-card')][.//h6[contains(@class,'card-title') and normalize-space()={XPathLiteral(productName)}]]//button[contains(@class,'btn-outline-danger')]");
+                $"//div[contains(@class,'product-card')][.//h6[contains(@class,'card-title') and normalize-space()={XPathLiteral(productName)}]]//button[contains(@class,'btn-outline-danger')]"
+            );
             ClickElement(wishBtn);
         }
 
         public decimal GetProductPrice(string productName)
         {
             var priceLocator = By.XPath(
-                $"//div[contains(@class,'product-card')][.//h6[contains(@class,'card-title') and normalize-space()={XPathLiteral(productName)}]]//span[contains(@class,'price-discounted') or (contains(@class,'fw-bold') and contains(@class,'fs-5'))]");
+                $"//div[contains(@class,'product-card')][.//h6[contains(@class,'card-title') and normalize-space()={XPathLiteral(productName)}]]//span[contains(@class,'price-discounted') or (contains(@class,'fw-bold') and contains(@class,'fs-5'))]"
+            );
             string text = WaitAndFindElement(priceLocator).Text.Trim();
             return ParsePrice(text);
         }

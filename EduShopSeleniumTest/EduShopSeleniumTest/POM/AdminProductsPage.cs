@@ -12,13 +12,22 @@ namespace EduShopSeleniumTest.POM
         private readonly By _nameInput = By.CssSelector("input[formcontrolname='name']");
         private readonly By _priceInput = By.CssSelector("input[formcontrolname='price']");
         private readonly By _stockInput = By.CssSelector("input[formcontrolname='stock']");
-        private readonly By _descriptionInput = By.CssSelector("textarea[formcontrolname='description']");
-        private readonly By _categorySelect = By.CssSelector("select[formcontrolname='categoryId']");
-        private readonly By _discountInput = By.CssSelector("input[formcontrolname='discountPercentage']");
+        private readonly By _descriptionInput = By.CssSelector(
+            "textarea[formcontrolname='description']"
+        );
+        private readonly By _categorySelect = By.CssSelector(
+            "select[formcontrolname='categoryId']"
+        );
+        private readonly By _discountInput = By.CssSelector(
+            "input[formcontrolname='discountPercentage']"
+        );
         private readonly By _imageUrlInput = By.CssSelector("input[formcontrolname='imageUrl']");
-        private readonly By _saveButton = By.XPath("//form//button[@type='submit' and normalize-space()='Save']");
+        private readonly By _saveButton = By.XPath(
+            "//form//button[@type='submit' and normalize-space()='Save']"
+        );
 
-        public AdminProductsPage(IWebDriver driver) : base(driver) { }
+        public AdminProductsPage(IWebDriver driver)
+            : base(driver) { }
 
         public void WaitForPageLoaded()
         {
@@ -37,7 +46,10 @@ namespace EduShopSeleniumTest.POM
             TypeText(_stockInput, product.Stock.ToString(CultureInfo.InvariantCulture));
             TypeText(_descriptionInput, product.Description);
             SelectByText(_categorySelect, product.CategoryName);
-            TypeText(_discountInput, product.DiscountPercentage.ToString("0.##", CultureInfo.InvariantCulture));
+            TypeText(
+                _discountInput,
+                product.DiscountPercentage.ToString("0.##", CultureInfo.InvariantCulture)
+            );
 
             if (!string.IsNullOrEmpty(product.ImageUrl))
             {
@@ -51,13 +63,17 @@ namespace EduShopSeleniumTest.POM
 
         public bool HasProductInTable(string productName)
         {
-            var rowLocator = By.XPath($"//table//tbody/tr/td[2][normalize-space()={XPathLiteral(productName)}]");
+            var rowLocator = By.XPath(
+                $"//table//tbody/tr/td[2][normalize-space()={XPathLiteral(productName)}]"
+            );
             return IsElementVisible(rowLocator, timeoutSeconds: 5);
         }
 
         public void WaitForProductInTable(string productName)
         {
-            var rowLocator = By.XPath($"//table//tbody/tr/td[2][normalize-space()={XPathLiteral(productName)}]");
+            var rowLocator = By.XPath(
+                $"//table//tbody/tr/td[2][normalize-space()={XPathLiteral(productName)}]"
+            );
             WaitAndFindElement(rowLocator);
         }
 

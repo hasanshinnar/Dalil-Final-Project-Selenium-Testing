@@ -17,7 +17,11 @@ namespace EduShopSeleniumTest.TestMethods
             var homePage = new HomePage(Driver);
             var productListPage = new ProductListPage(Driver);
 
-            var product = ProductData.CreateUnique(GlobalConstants.DefaultCategory, price: 149.99m, stock: 12);
+            var product = ProductData.CreateUnique(
+                GlobalConstants.DefaultCategory,
+                price: 149.99m,
+                stock: 12
+            );
 
             adminAssistant.LoginAsAdmin();
             adminAssistant.CreateProduct(product);
@@ -28,10 +32,15 @@ namespace EduShopSeleniumTest.TestMethods
             homePage.Open();
             homePage.Search(product.Name);
 
-            Assert.IsTrue(productListPage.HasProduct(product.Name),
-                $"Expected customer search to find newly created product '{product.Name}'.");
-            Assert.AreEqual(product.Price, productListPage.GetProductPrice(product.Name),
-                "Expected displayed price to match price set by admin.");
+            Assert.IsTrue(
+                productListPage.HasProduct(product.Name),
+                $"Expected customer search to find newly created product '{product.Name}'."
+            );
+            Assert.AreEqual(
+                product.Price,
+                productListPage.GetProductPrice(product.Name),
+                "Expected displayed price to match price set by admin."
+            );
         }
 
         [TestMethod]
@@ -45,14 +54,23 @@ namespace EduShopSeleniumTest.TestMethods
             var customer = accountAssistant.RegisterUniqueCustomer();
 
             int categoryId = DatabaseHelper.GetCategoryIdByName(GlobalConstants.DefaultCategory);
-            string uniqueName = $"StatusProd_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
-            var created = ApiHelper.CreateProductAsAdminAsync(uniqueName, "Order status test product", 60.00m, 10, categoryId)
-                .GetAwaiter().GetResult();
+            string uniqueName =
+                $"StatusProd_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
+            var created = ApiHelper
+                .CreateProductAsAdminAsync(
+                    uniqueName,
+                    "Order status test product",
+                    60.00m,
+                    10,
+                    categoryId
+                )
+                .GetAwaiter()
+                .GetResult();
 
             var checkoutInfo = new CheckoutData
             {
                 ShippingAddress = GlobalConstants.DefaultShippingAddress,
-                PaymentMethod = GlobalConstants.DefaultPaymentMethod
+                PaymentMethod = GlobalConstants.DefaultPaymentMethod,
             };
 
             int orderId = shoppingAssistant.PlaceOrderForProduct(created.Name, checkoutInfo);
@@ -65,9 +83,15 @@ namespace EduShopSeleniumTest.TestMethods
             accountAssistant.Login(customer.Email, customer.Password);
 
             ordersPage.Open();
-            Assert.IsTrue(ordersPage.HasOrder(orderId), $"Expected Order #{orderId} on customer Orders page.");
-            Assert.AreEqual("Shipped", ordersPage.GetOrderStatus(orderId),
-                $"Expected Order #{orderId} status to be updated to 'Shipped'.");
+            Assert.IsTrue(
+                ordersPage.HasOrder(orderId),
+                $"Expected Order #{orderId} on customer Orders page."
+            );
+            Assert.AreEqual(
+                "Shipped",
+                ordersPage.GetOrderStatus(orderId),
+                $"Expected Order #{orderId} status to be updated to 'Shipped'."
+            );
         }
     }
 }

@@ -26,9 +26,18 @@ namespace EduShopSeleniumTest.TestMethods
             accountAssistant.RegisterUniqueCustomer();
 
             int categoryId = DatabaseHelper.GetCategoryIdByName(GlobalConstants.DefaultCategory);
-            string uniqueName = $"OrderProd_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
-            var created = ApiHelper.CreateProductAsAdminAsync(uniqueName, "Checkout test product", 75.00m, 10, categoryId)
-                .GetAwaiter().GetResult();
+            string uniqueName =
+                $"OrderProd_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
+            var created = ApiHelper
+                .CreateProductAsAdminAsync(
+                    uniqueName,
+                    "Checkout test product",
+                    75.00m,
+                    10,
+                    categoryId
+                )
+                .GetAwaiter()
+                .GetResult();
 
             var (_, unitPrice) = shoppingAssistant.AddProductToCartFromHome(created.Name);
             cartPage.Open();
@@ -37,7 +46,7 @@ namespace EduShopSeleniumTest.TestMethods
             var checkoutInfo = new CheckoutData
             {
                 ShippingAddress = GlobalConstants.DefaultShippingAddress,
-                PaymentMethod = GlobalConstants.DefaultPaymentMethod
+                PaymentMethod = GlobalConstants.DefaultPaymentMethod,
             };
 
             checkoutPage.FillAndSubmitOrder(checkoutInfo);
@@ -48,13 +57,25 @@ namespace EduShopSeleniumTest.TestMethods
             ordersPage.WaitForOrdersLoaded();
 
             Assert.IsTrue(ordersPage.HasOrder(orderId), $"Expected Order #{orderId} in My Orders.");
-            Assert.AreEqual(unitPrice, ordersPage.GetOrderTotal(orderId), "Expected order total in My Orders to match product price.");
-            Assert.AreEqual("Pending", ordersPage.GetOrderStatus(orderId), "Expected initial order status to be 'Pending'.");
+            Assert.AreEqual(
+                unitPrice,
+                ordersPage.GetOrderTotal(orderId),
+                "Expected order total in My Orders to match product price."
+            );
+            Assert.AreEqual(
+                "Pending",
+                ordersPage.GetOrderStatus(orderId),
+                "Expected initial order status to be 'Pending'."
+            );
         }
 
         [TestMethod]
         [DynamicData(nameof(GetSel09Data))]
-        public void SEL09_CheckoutValidationDataDriven(string shippingAddress, string paymentMethod, string expectedError)
+        public void SEL09_CheckoutValidationDataDriven(
+            string shippingAddress,
+            string paymentMethod,
+            string expectedError
+        )
         {
             var accountAssistant = new AccountAssistant(Driver);
             var shoppingAssistant = new ShoppingAssistant(Driver);
@@ -64,9 +85,18 @@ namespace EduShopSeleniumTest.TestMethods
             accountAssistant.RegisterUniqueCustomer();
 
             int categoryId = DatabaseHelper.GetCategoryIdByName(GlobalConstants.DefaultCategory);
-            string uniqueName = $"ValProd_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
-            var created = ApiHelper.CreateProductAsAdminAsync(uniqueName, "Validation test product", 20.00m, 10, categoryId)
-                .GetAwaiter().GetResult();
+            string uniqueName =
+                $"ValProd_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
+            var created = ApiHelper
+                .CreateProductAsAdminAsync(
+                    uniqueName,
+                    "Validation test product",
+                    20.00m,
+                    10,
+                    categoryId
+                )
+                .GetAwaiter()
+                .GetResult();
 
             try
             {
@@ -77,7 +107,7 @@ namespace EduShopSeleniumTest.TestMethods
                 var checkoutInfo = new CheckoutData
                 {
                     ShippingAddress = shippingAddress,
-                    PaymentMethod = paymentMethod
+                    PaymentMethod = paymentMethod,
                 };
 
                 checkoutPage.FillAndSubmitOrder(checkoutInfo);
@@ -86,7 +116,8 @@ namespace EduShopSeleniumTest.TestMethods
 
                 Assert.IsTrue(
                     actualError.Contains(expectedError, StringComparison.OrdinalIgnoreCase),
-                    $"Expected validation message containing '{expectedError}', but got '{actualError}'.");
+                    $"Expected validation message containing '{expectedError}', but got '{actualError}'."
+                );
             }
             finally
             {

@@ -26,7 +26,9 @@ namespace EduShopSeleniumTest.AssistantMethods
 
             if (!navBar.IsLoggedIn())
             {
-                throw new InvalidOperationException($"Expected customer '{user.Email}' to be logged in after registration.");
+                throw new InvalidOperationException(
+                    $"Expected customer '{user.Email}' to be logged in after registration."
+                );
             }
 
             ExtentReportHelper.LogInfo($"Registered and logged in unique customer '{user.Email}'.");

@@ -19,9 +19,18 @@ namespace EduShopSeleniumTest.TestMethods
             accountAssistant.RegisterUniqueCustomer();
 
             int categoryId = DatabaseHelper.GetCategoryIdByName(GlobalConstants.DefaultCategory);
-            string uniqueName = $"WishProd_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
-            var created = ApiHelper.CreateProductAsAdminAsync(uniqueName, "Wishlist test product", 35.00m, 10, categoryId)
-                .GetAwaiter().GetResult();
+            string uniqueName =
+                $"WishProd_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid().ToString("N")[..6]}";
+            var created = ApiHelper
+                .CreateProductAsAdminAsync(
+                    uniqueName,
+                    "Wishlist test product",
+                    35.00m,
+                    10,
+                    categoryId
+                )
+                .GetAwaiter()
+                .GetResult();
 
             try
             {
@@ -32,8 +41,10 @@ namespace EduShopSeleniumTest.TestMethods
                 ExtentReportHelper.LogInfo($"Wishlist alert: '{toast}'");
 
                 wishlistPage.Open();
-                Assert.IsTrue(wishlistPage.ContainsProduct(created.Name),
-                    $"Expected '{created.Name}' to appear on the Wishlist page.");
+                Assert.IsTrue(
+                    wishlistPage.ContainsProduct(created.Name),
+                    $"Expected '{created.Name}' to appear on the Wishlist page."
+                );
             }
             finally
             {

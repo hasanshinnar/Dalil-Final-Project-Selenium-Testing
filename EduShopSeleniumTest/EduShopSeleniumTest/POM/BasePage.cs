@@ -13,11 +13,15 @@ namespace EduShopSeleniumTest.POM
         public BasePage(IWebDriver driver)
         {
             Driver = driver;
-            Wait = new WebDriverWait(driver, TimeSpan.FromSeconds(GlobalConstants.DefaultTimeoutSeconds));
+            Wait = new WebDriverWait(
+                driver,
+                TimeSpan.FromSeconds(GlobalConstants.DefaultTimeoutSeconds)
+            );
             Wait.IgnoreExceptionTypes(
                 typeof(NoSuchElementException),
                 typeof(StaleElementReferenceException),
-                typeof(ElementClickInterceptedException));
+                typeof(ElementClickInterceptedException)
+            );
         }
 
         // SEL-R5: Explicit wait everywhere instead of Thread.Sleep
@@ -38,7 +42,10 @@ namespace EduShopSeleniumTest.POM
         protected bool IsElementVisible(By locator, int timeoutSeconds = 2)
         {
             var shortWait = new WebDriverWait(Driver, TimeSpan.FromSeconds(timeoutSeconds));
-            shortWait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
+            shortWait.IgnoreExceptionTypes(
+                typeof(NoSuchElementException),
+                typeof(StaleElementReferenceException)
+            );
             try
             {
                 return shortWait.Until(d =>
@@ -73,7 +80,9 @@ namespace EduShopSeleniumTest.POM
                 }
 
                 ((IJavaScriptExecutor)d).ExecuteScript(
-                    "arguments[0].scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});", el);
+                    "arguments[0].scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});",
+                    el
+                );
                 el.Click();
                 return true;
             });
@@ -122,8 +131,12 @@ namespace EduShopSeleniumTest.POM
                 }
 
                 var select = new SelectElement(el);
-                if (select.Options.All(o => !o.Text.Trim().Equals(text, StringComparison.OrdinalIgnoreCase)
-                                            && !o.Text.Trim().StartsWith(text, StringComparison.OrdinalIgnoreCase)))
+                if (
+                    select.Options.All(o =>
+                        !o.Text.Trim().Equals(text, StringComparison.OrdinalIgnoreCase)
+                        && !o.Text.Trim().StartsWith(text, StringComparison.OrdinalIgnoreCase)
+                    )
+                )
                 {
                     return false;
                 }
@@ -131,7 +144,8 @@ namespace EduShopSeleniumTest.POM
                 var match = select.Options.First(o =>
                     o.Text.Trim().Equals(text, StringComparison.OrdinalIgnoreCase)
                     || o.Text.Trim().StartsWith($"{text} (", StringComparison.OrdinalIgnoreCase)
-                    || o.Text.Trim().Contains(text, StringComparison.OrdinalIgnoreCase));
+                    || o.Text.Trim().Contains(text, StringComparison.OrdinalIgnoreCase)
+                );
                 select.SelectByText(match.Text);
                 return true;
             });
@@ -162,7 +176,9 @@ namespace EduShopSeleniumTest.POM
         {
             try
             {
-                return Wait.Until(d => d.Url.Contains(fragment, StringComparison.OrdinalIgnoreCase));
+                return Wait.Until(d =>
+                    d.Url.Contains(fragment, StringComparison.OrdinalIgnoreCase)
+                );
             }
             catch (WebDriverTimeoutException)
             {
@@ -174,7 +190,9 @@ namespace EduShopSeleniumTest.POM
         {
             try
             {
-                return Wait.Until(d => !d.Url.Contains(fragment, StringComparison.OrdinalIgnoreCase));
+                return Wait.Until(d =>
+                    !d.Url.Contains(fragment, StringComparison.OrdinalIgnoreCase)
+                );
             }
             catch (WebDriverTimeoutException)
             {
