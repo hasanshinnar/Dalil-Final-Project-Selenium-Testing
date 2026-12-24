@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net8.0</TargetFramework>
         <LangVersion>latest</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
@@ -30,8 +30,6 @@
                           Version="4.54.0" />
         <PackageReference Include="System.Drawing.Common"
                           Version="5.0.3" />
-        <PackageReference Include="System.Text.Json"
-                          Version="11.0.0-rc.3.26522.148" />
     </ItemGroup>
     <ItemGroup>
         <None Update="TestData\EduShopTestData.xlsx">
